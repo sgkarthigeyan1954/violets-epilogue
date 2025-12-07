@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Violet | Happy Birthday 💜</title>
+    <style>
+        /* --- 1. THE LA LA LAND ATMOSPHERE --- */
+        body {
+            margin: 0;
+            padding: 0;
+            /* The deep purple sunset gradient */
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); 
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* No scrolling allowed */
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            user-select: none;
+            cursor: pointer; /* Tells her it's clickable */
+        }
+
+        /* --- 2. TEXT STYLES --- */
+        #instruction {
+            position: absolute;
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            opacity: 0.9;
+            animation: pulse 2s infinite;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            text-shadow: 0 0 10px #ff69b4; /* Pink glow */
+            margin: 0;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #d1d1d1;
+        }
+
+        /* --- 3. FLOATING MEMORIES (POLAROID STYLE) --- */
+        .memory-photo {
+            position: absolute;
+            max-width: 220px;
+            background: white;
+            padding: 12px 12px 25px 12px; /* Reduced size for less overlap */
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.6), 0 4px 15px rgba(0, 0, 0, 0.3); /* Purple glow + depth */
+            transform: scale(0);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        .memory-photo img {
+            width: 100%;
+            display: block;
+        }
+
+        .memory-photo.visible {
+            transform: translate(-50%, -50%) scale(1) rotate(var(--rotation));
+        }
+
+        /* --- 4. FLOATING TEXT MESSAGES --- */
+        .click-text {
+            position: absolute;
+            color: #fceabb; /* Soft yellow */
+            font-weight: bold;
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px #000, 0 0 3px #000; /* Stronger shadow for readability */
+            pointer-events: none;
+            animation: fadeUp 4s forwards; /* Extended to 4 seconds for reading */
+            max-width: 85vw; /* Responsive width for mobile */
+            text-align: center;
+            line-height: 1.7;
+            z-index: 10; /* Higher z-index to appear above photos */
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            #instruction {
+                top: 5%;
+            }
+            
+            .click-text {
+                font-size: 1.1rem;
+                max-width: 90vw;
+                line-height: 1.6;
+            }
+            
+            .memory-photo {
+                max-width: 180px;
+                padding: 10px 10px 20px 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            p {
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* Larger phones like iPhone 16 Plus */
+        @media (min-width: 430px) and (max-width: 768px) {
+            .click-text {
+                font-size: 1.2rem;
+                max-width: 85vw;
+            }
+            
+            .memory-photo {
+                max-width: 200px;
+            }
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            20% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; transform: translateY(-10px); }
+            100% { opacity: 0; transform: translateY(-30px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* --- 5. BACKGROUND STARS --- */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            opacity: 0.6;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- 6. LETTER OVERLAY --- */
+        #letter-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        #letter-overlay.show {
+            display: flex;
+        }
+
+        .letter-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 0 40px rgba(138, 43, 226, 0.6), 0 10px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            color: #f0f0f0;
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+        }
+        
+        /* Mobile letter adjustments */
+        @media (max-width: 768px) {
+            .letter-content {
+                padding: 25px 20px;
+                width: 85%;
+                max-height: 75vh;
+            }
+            
+            .letter-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .letter-content p {
+                font-size: 1rem;
+            }
+        }
+
+        .letter-content h2 {
+            color: #b19cd9;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(177, 156, 217, 0.5);
+        }
+
+        .letter-content p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            text-align: left;
+        }
+
+        .letter-content strong {
+            color: #d8b4fe;
+            font-size: 1.2rem;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: #b19cd9;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #d8b4fe;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scrollbar styling for letter */
+        .letter-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter-content::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar-thumb {
+            background: rgba(138, 43, 226, 0.5);
+            border-radius: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(138, 43, 226, 0.8);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="instruction">
+        <h1>Happy Birthday 💜</h1>
+        <p>Click the sky to begin...</p>
+    </div>
+
+    <div id="letter-overlay">
+        <div class="letter-content">
+            <span class="close-btn" onclick="toggleLetter(event)">&times;</span>
+            
+            <h2>A Little Corner of the Universe</h2>
+            
+            <p>
+                <strong>Happy Birthday, Violet 💜</strong>
+                <br><br>
+                I wanted to create this because a normal text didn't feel like enough. You are one of those rare people who make everything feel a little more meaningful just by existing.
+                <br><br>
+                In a world that is often too loud, thank you for being the calm in my chaos. I hope this birthday feels like a hug from the universe itself—warm, steady, and full of light.
+                <br><br>
+                I don't need anything from you—I'm just glad to be on the sidelines watching you shine. You deserve a year as gentle and beautiful as your heart.
+                <br><br>
+                Just know that a part of me will always care for you, no matter where your story goes. Your happiness today feels like a celebration in itself.
+                <br><br>
+                Always in your corner.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // --- CUSTOMIZE HERE ---
+        // 1. List your photo filenames exactly as they are in the folder
+        const photos = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg"];
+        
+        // 2. Personalized messages for Violet
+        const messages = [
+            "Happy Birthday Violet 💜",
+            "You're one of those rare people who make everything feel a little more meaningful just by existing 🤍",
+            "I hope your birthday feels like a hug from the universe itself 🌙",
+            "Thanks for being the calm in my chaos 🌊",
+            "You deserve a year as gentle and beautiful as your heart 💗",
+            "I don't need anything from you—just glad to see you shine. 💫",
+            "A part of me will always care for you, no matter what. 🫶🏻",
+            "Your happiness today feels like a celebration in itself. Happy Birthday. 💜"
+        ];
+        
+        // 3. Add your music file here (put the music file in the same folder)
+        const musicFile = "song.mp3"; // Change this to your music filename
+        
+        // -----------------------
+
+        let clickCount = 0;
+        let audioStarted = false;
+        let audio = new Audio(musicFile);
+        audio.loop = true; // Music will loop continuously
+
+        // Try to start music immediately when page loads
+        window.addEventListener('load', () => {
+            audio.play().catch(err => {
+                // If autoplay is blocked, music will start on first click
+                console.log("Autoplay blocked, will start on first click");
+            });
+        });
+
+        // Predefined positions to avoid overlap (adjusted for title at top)
+        const textPositions = [
+            { x: '50%', y: '50%' },   // Center
+            { x: '70%', y: '50%' },   // Right
+            { x: '30%', y: '50%' },   // Left
+            { x: '50%', y: '50%' },   // Center
+            { x: '65%', y: '50%' },   // Right
+            { x: '35%', y: '50%' },   // Left
+            { x: '50%', y: '50%' },   // Center
+            { x: '50%', y: '50%' }    // Center
+        ];
+
+        const photoPositions = [
+            { x: '20%', y: '60%' },   // Left lower
+            { x: '80%', y: '60%' },   // Right lower
+            { x: '50%', y: '75%' },   // Bottom center
+            { x: '15%', y: '35%' },   // Left upper
+            { x: '85%', y: '75%' },   // Bottom right corner
+            { x: '85%', y: '35%' },   // Right upper
+            { x: '15%', y: '75%' },   // Bottom left corner
+            { x: '50%', y: '30%' }    // Upper center
+        ];
+
+        // Toggle letter visibility
+        function toggleLetter(event) {
+            event.stopPropagation();
+            const letter = document.getElementById('letter-overlay');
+            letter.classList.toggle('show');
+        }
+
+        // Create Background Stars
+        function createStars() {
+            for(let i=0; i<100; i++) {
+                let star = document.createElement('div');
+                star.className = 'star';
+                let size = Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                document.body.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Handle Clicks
+        document.body.addEventListener('click', (e) => {
+            
+            // Start music on first click if autoplay was blocked
+            if (!audioStarted) {
+                audio.play().catch(err => console.log("Audio play failed:", err));
+                audioStarted = true;
+            }
+
+            // A. Show Text Message
+            const msg = document.createElement('div');
+            msg.className = 'click-text';
+            msg.innerText = messages[clickCount % messages.length];
+            
+            // Use predefined position instead of click position
+            const textPos = textPositions[clickCount % textPositions.length];
+            msg.style.left = textPos.x;
+            msg.style.top = textPos.y;
+            msg.style.transform = 'translate(-50%, -50%)'; // Center the text on the position
+            
+            document.body.appendChild(msg);
+
+            // B. Show a different photo for each text message
+            if (clickCount < photos.length) {
+                // Create polaroid container
+                const polaroid = document.createElement('div');
+                polaroid.className = 'memory-photo';
+                
+                // Create the actual image
+                const img = document.createElement('img');
+                img.src = photos[clickCount];
+                
+                // Add image to polaroid container
+                polaroid.appendChild(img);
+                
+                // Use predefined position to avoid overlap
+                const photoPos = photoPositions[clickCount % photoPositions.length];
+                polaroid.style.left = photoPos.x;
+                polaroid.style.top = photoPos.y;
+                polaroid.style.transform = 'translate(-50%, -50%) scale(0)'; // Center and start hidden
+                
+                // Random rotation for scrapbook feel
+                polaroid.style.setProperty('--rotation', (Math.random() * 20 - 10) + 'deg');
+                
+                document.body.appendChild(polaroid);
+
+                // Trigger animation
+                setTimeout(() => {
+                    polaroid.style.transform = `translate(-50%, -50%) scale(1) rotate(var(--rotation))`;
+                }, 50);
+            }
+
+            clickCount++;
+
+            // Show letter after 8th click
+            if (clickCount === 8) {
+                setTimeout(() => {
+                    document.getElementById('letter-overlay').classList.add('show');
+                }, 1500); // Delay to let the 8th message settle
+            }
+        });
+    </script>
+</body>
+</html>
